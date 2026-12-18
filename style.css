@@ -1,0 +1,182 @@
+:root {
+  --bg: #050505;
+  --crema: #ffe6e2;
+  --rosa: #f67092;
+  --tenue: #b99a8f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--crema);
+  overflow: hidden;
+  font-family: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, Menlo,
+               "DejaVu Sans Mono", monospace;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Escena ---------- */
+#escena {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+#escena.visible { opacity: 1; }
+
+/* El marco mantiene la proporción 9:16 del video y cabe siempre en pantalla */
+#marco {
+  position: relative;
+  height: min(100vh, calc(100vw * 16 / 9));
+  height: min(100dvh, calc(100vw * 16 / 9));
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+#ramo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* difumina el borde superior para que los rayos de luz no terminen en un corte duro */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 8%);
+}
+
+/* ---------- Frase ---------- */
+#mensaje {
+  position: absolute;
+  left: 9cqw;
+  right: 9cqw;
+  bottom: 5cqw;
+  font-size: 3.9cqw;
+  line-height: 1.55;
+  color: var(--crema);
+  text-shadow: 0 0 1.2cqw rgba(5, 5, 5, .95), 0 0 3.2cqw rgba(5, 5, 5, .9);
+  isolation: isolate;
+}
+/* Degradado oscuro detrás del texto para que siempre se lea */
+#mensaje::before {
+  content: "";
+  position: absolute;
+  inset: -14cqw -9cqw -5cqw;
+  background: linear-gradient(to top, rgba(5, 5, 5, .9) 0%, rgba(5, 5, 5, .78) 30%,
+              rgba(5, 5, 5, .4) 60%, rgba(5, 5, 5, .12) 85%, rgba(5, 5, 5, 0) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.linea { min-height: 1.55em; white-space: pre-wrap; }
+.linea.comentario { color: var(--tenue); }
+
+.cursor {
+  display: inline-block;
+  width: .55em;
+  height: 1.05em;
+  margin-left: .12em;
+  vertical-align: text-bottom;
+  background: var(--rosa);
+  animation: parpadeo 1s steps(2, start) infinite;
+}
+@keyframes parpadeo { to { visibility: hidden; } }
+
+.solo-lectores {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Botón de sonido ---------- */
+#sonido {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  z-index: 5;
+  font: inherit;
+  font-size: .8rem;
+  color: var(--tenue);
+  background: rgba(5, 5, 5, .45);
+  border: 1px solid rgba(255, 230, 226, .18);
+  border-radius: 999px;
+  padding: .4rem .85rem;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+#sonido:hover, #sonido:focus-visible { color: var(--crema); border-color: rgba(255, 230, 226, .5); }
+#sonido[hidden] { display: none; }
+
+/* ---------- Portada ---------- */
+#portada {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  padding: 2rem;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 38%, #1d110d 0%, var(--bg) 68%);
+  transition: opacity 1.4s ease, visibility 1.4s;
+}
+#portada.oculta { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.pista { color: var(--tenue); font-size: .95rem; letter-spacing: .06em; }
+
+h1 {
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--crema);
+}
+
+#abrir {
+  margin-top: .6rem;
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: .08em;
+  color: var(--crema);
+  background: transparent;
+  border: 1px solid rgba(255, 230, 226, .4);
+  border-radius: 999px;
+  padding: .95rem 2.2rem;
+  cursor: pointer;
+  transition: border-color .25s, box-shadow .25s, opacity .25s, transform .15s;
+}
+#abrir:disabled { opacity: .45; cursor: default; }
+#abrir:not(:disabled) { animation: latido 2.8s ease-in-out infinite; }
+#abrir:not(:disabled):hover,
+#abrir:not(:disabled):focus-visible {
+  border-color: var(--rosa);
+  box-shadow: 0 0 22px rgba(246, 112, 146, .35);
+}
+#abrir:active { transform: scale(.97); }
+@keyframes latido {
+  0%, 100% { box-shadow: 0 0 0 rgba(246, 112, 146, 0); }
+  50%      { box-shadow: 0 0 20px rgba(246, 112, 146, .25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #abrir:not(:disabled) { animation: none; }
+  .cursor { animation: none; }
+  #escena, #portada { transition-duration: .01s; }
+}
+
+/* Frase con fundido suave (efectoTexto: "fundido") */
+.linea.fundido {
+  opacity: 0;
+  transform: translateY(.6em);
+  filter: blur(.25em);
+  animation: aparece 2.6s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+@keyframes aparece { to { opacity: 1; transform: none; filter: none; } }

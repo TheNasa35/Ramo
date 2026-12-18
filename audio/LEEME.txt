@@ -1,0 +1,10 @@
+MUSICA
+------
+Pon aqui tu archivo de audio con este nombre exacto:
+
+    caribbean-blue.mp3
+
+(o cambia el nombre en config.js, en la linea "musica").
+
+Si el archivo no esta, la web funciona igual pero sin sonido y sin boton de musica.
+Un mp3 de ~4 minutos pesa unos 4-5 MB, no hay problema para Netlify.

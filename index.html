@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Un detalle hecho con código.">
+  <title>Un ramo para ti</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B7%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Escena: el video del ramo con la frase encima -->
+  <main id="escena">
+    <div id="marco">
+      <video id="ramo" playsinline muted preload="auto" disablepictureinpicture disableremoteplayback>
+        <source src="media/ramo.mp4" type="video/mp4">
+      </video>
+      <div id="mensaje">
+        <div id="lineas" aria-hidden="true"></div>
+        <p class="solo-lectores" id="textoCompleto"></p>
+      </div>
+    </div>
+    <button id="sonido" type="button" aria-label="Activar o silenciar la música" hidden>♪ on</button>
+  </main>
+
+  <!-- Portada: el toque del usuario es necesario para que el navegador deje sonar la música -->
+  <section id="portada">
+    <p class="pista">Un regalo especial</p>
+    <h1>Toca para descubrirlo</h1>
+    <button id="abrir" type="button" disabled>cargando…</button>
+  </section>
+
+  <audio id="musica" loop preload="auto"></audio>
+
+  <noscript><p style="padding:2rem;color:#ffe6e2">Para ver este regalo necesitas activar JavaScript.</p></noscript>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
